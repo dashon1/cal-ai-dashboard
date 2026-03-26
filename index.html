@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cal AI - Nutrition Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Mobile Navigation Bottom Bar -->
+    <nav class="mobile-nav">
+        <button class="nav-item active" data-view="dashboard">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+            <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="meals">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                <line x1="6" y1="1" x2="6" y2="4"></line>
+                <line x1="10" y1="1" x2="10" y2="4"></line>
+                <line x1="14" y1="1" x2="14" y2="4"></line>
+            </svg>
+            <span>Meals</span>
+        </button>
+        <button class="nav-item" data-view="analytics">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span>Analytics</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Settings</span>
+        </button>
+    </nav>
+
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <circle cx="16" cy="16" r="14" fill="url(#gradient)" stroke="#10B981" stroke-width="2"/>
+                    <path d="M16 8v8l6 4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="16" cy="16" r="3" fill="white"/>
+                    <defs>
+                        <linearGradient id="gradient" x1="0" y1="0" x2="32" y2="32">
+                            <stop offset="0%" stop-color="#10B981"/>
+                            <stop offset="100%" stop-color="#059669"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>Cal AI</span>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <button class="sidebar-item active" data-view="dashboard">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                </svg>
+                <span>Dashboard</span>
+            </button>
+            <button class="sidebar-item" data-view="meals">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                    <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                </svg>
+                <span>Meals</span>
+            </button>
+            <button class="sidebar-item" data-view="analytics">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                <span>Analytics</span>
+            </button>
+            <button class="sidebar-item" data-view="settings">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                <span>Settings</span>
+            </button>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="avatar">JS</div>
+                <div class="user-info">
+                    <span class="user-name">John Silva</span>
+                    <span class="user-plan">Premium</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard View -->
+        <section id="dashboard" class="view active">
+            <header class="view-header">
+                <div class="header-content">
+                    <h1>Today's Progress</h1>
+                    <p class="date" id="currentDate"></p>
+                </div>
+                <button class="sync-btn" id="syncBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <polyline points="1 20 1 14 7 14"></polyline>
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                    </svg>
+                    <span>Sync</span>
+                </button>
+            </header>
+
+            <!-- Progress Rings -->
+            <div class="progress-section">
+                <div class="progress-ring-container">
+                    <svg class="progress-ring calories-ring" width="220" height="220">
+                        <circle class="progress-ring-bg" cx="110" cy="110" r="95"/>
+                        <circle class="progress-ring-fill calories-fill" cx="110" cy="110" r="95"
+                                stroke-dasharray="597" stroke-dashoffset="597" data-progress="0"/>
+                    </svg>
+                    <div class="progress-center">
+                        <span class="progress-value calories-value">0</span>
+                        <span class="progress-label">/ <span id="calorieGoal">2000</span> kcal</span>
+                    </div>
+                    <div class="progress-title">Calories</div>
+                </div>
+
+                <div class="progress-ring-container">
+                    <svg class="progress-ring protein-ring" width="180" height="180">
+                        <circle class="progress-ring-bg" cx="90" cy="90" r="78"/>
+                        <circle class="progress-ring-fill protein-fill" cx="90" cy="90" r="78"
+                                stroke="#3B82F6" stroke-dasharray="490" stroke-dashoffset="490" data-progress="0"/>
+                    </svg>
+                    <div class="progress-center protein-center">
+                        <span class="progress-value protein-value">0</span>
+                        <span class="progress-label">/ <span id="proteinGoal">150</span>g</span>
+                    </div>
+                    <div class="progress-title protein-title">Protein</div>
+                </div>
+            </div>
+
+            <!-- Macro Cards -->
+            <div class="macro-cards">
+                <div class="macro-card">
+                    <div class="macro-icon carbs">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M8 12h8"></path>
+                            <path d="M12 8v8"></path>
+                        </svg>
+                    </div>
+                    <div class="macro-info">
+                        <span class="macro-label">Carbs</span>
+                        <span class="macro-value"><span class="mono" id="carbsValue">0</span>g</span>
+                    </div>
+                    <div class="macro-bar">
+                        <div class="macro-fill carbs-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="macro-card">
+                    <div class="macro-icon fats">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                            <path d="M2 17l10 5 10-5"></path>
+                            <path d="M2 12l10 5 10-5"></path>
+                        </svg>
+                    </div>
+                    <div class="macro-info">
+                        <span class="macro-label">Fats</span>
+                        <span class="macro-value"><span class="mono" id="fatsValue">0</span>g</span>
+                    </div>
+                    <div class="macro-bar">
+                        <div class="macro-fill fats-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Remaining Budget -->
+            <div class="budget-card">
+                <div class="budget-header">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span>Remaining Today</span>
+                </div>
+                <div class="budget-values">
+                    <div class="budget-item">
+                        <span class="budget-value" id="remainingCalories">2000</span>
+                        <span class="budget-label">Calories</span>
+                    </div>
+                    <div class="budget-divider"></div>
+                    <div class="budget-item">
+                        <span class="budget-value" id="remainingProtein">150</span>
+                        <span class="budget-label">Protein (g)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Meals -->
+            <div class="recent-meals">
+                <div class="section-header">
+                    <h2>Recent Meals</h2>
+                    <button class="view-all-btn" data-view="meals">View All</button>
+                </div>
+                <div class="meals-list" id="recentMealsList">
+                    <!-- Meals will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Meals View -->
+        <section id="meals" class="view">
+            <header class="view-header">
+                <div class="header-content">
+                    <h1>Meal History</h1>
+                    <p class="subtitle">All your logged meals</p>
+                </div>
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">All</button>
+                    <button class="filter-tab" data-filter="today">Today</button>
+                    <button class="filter-tab" data-filter="week">Week</button>
+                </div>
+            </header>
+
+            <div class="meals-gallery" id="mealsGallery">
+                <!-- Meals gallery will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Analytics View -->
+        <section id="analytics" class="view">
+            <header class="view-header">
+                <div class="header-content">
+                    <h1>Analytics</h1>
+                    <p class="subtitle">Your nutrition insights</p>
+                </div>
+                <select class="period-select" id="periodSelect">
+                    <option value="7">Last 7 Days</option>
+                    <option value="14">Last 14 Days</option>
+                    <option value="30">Last 30 Days</option>
+                </select>
+            </header>
+
+            <!-- Weekly Overview -->
+            <div class="analytics-card">
+                <h3>Weekly Overview</h3>
+                <div class="week-grid" id="weekGrid">
+                    <!-- Week days will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Calorie Trend Chart -->
+            <div class="analytics-card">
+                <h3>Calorie Trend</h3>
+                <div class="chart-container">
+                    <canvas id="calorieChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Macro Distribution -->
+            <div class="analytics-card">
+                <h3>Macro Distribution</h3>
+                <div class="macro-distribution">
+                    <div class="pie-chart-container">
+                        <canvas id="macroPieChart"></canvas>
+                    </div>
+                    <div class="macro-legend">
+                        <div class="legend-item">
+                            <span class="legend-color protein"></span>
+                            <span class="legend-label">Protein</span>
+                            <span class="legend-value"><span id="totalProtein">0</span>g</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color carbs"></span>
+                            <span class="legend-label">Carbs</span>
+                            <span class="legend-value"><span id="totalCarbs">0</span>g</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color fats"></span>
+                            <span class="legend-label">Fats</span>
+                            <span class="legend-value"><span id="totalFats">0</span>g</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Goal Achievement -->
+            <div class="analytics-card">
+                <h3>Goal Achievement</h3>
+                <div class="goal-stats">
+                    <div class="goal-stat">
+                        <div class="goal-circle" id="calorieGoalCircle">
+                            <span class="goal-percent">0%</span>
+                        </div>
+                        <span class="goal-label">Calorie Days</span>
+                    </div>
+                    <div class="goal-stat">
+                        <div class="goal-circle protein-goal" id="proteinGoalCircle">
+                            <span class="goal-percent">0%</span>
+                        </div>
+                        <span class="goal-label">Protein Days</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings View -->
+        <section id="settings" class="view">
+            <header class="view-header">
+                <div class="header-content">
+                    <h1>Settings</h1>
+                    <p class="subtitle">Manage your profile and goals</p>
+                </div>
+            </header>
+
+            <!-- Profile Section -->
+            <div class="settings-section">
+                <h2>Profile</h2>
+                <div class="settings-card">
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <span class="setting-label">Name</span>
+                            <span class="setting-value" id="userName">John Silva</span>
+                        </div>
+                        <button class="setting-btn">Edit</button>
+                    </div>
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <span class="setting-label">User ID</span>
+                            <span class="setting-value mono" id="userId">123456789</span>
+                        </div>
+                        <button class="setting-btn">Copy</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Goals Section -->
+            <div class="settings-section">
+                <h2>Daily Goals</h2>
+                <div class="settings-card">
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <span class="setting-label">Calorie Goal</span>
+                            <span class="setting-value"><span class="mono" id="settingCalorieGoal">2000</span> kcal</span>
+                        </div>
+                        <button class="setting-btn" onclick="openGoalModal('calories')">Edit</button>
+                    </div>
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <span class="setting-label">Protein Goal</span>
+                            <span class="setting-value"><span class="mono" id="settingProteinGoal">150</span>g</span>
+                        </div>
+                        <button class="setting-btn" onclick="openGoalModal('protein')">Edit</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Goals -->
+            <div class="settings-section">
+                <h2>Quick Goal Presets</h2>
+                <div class="preset-grid">
+                    <button class="preset-btn" data-calories="1500" data-protein="120">
+                        <span class="preset-name">Cut</span>
+                        <span class="preset-values">1500 kcal / 120g protein</span>
+                    </button>
+                    <button class="preset-btn active" data-calories="2000" data-protein="150">
+                        <span class="preset-name">Maintain</span>
+                        <span class="preset-values">2000 kcal / 150g protein</span>
+                    </button>
+                    <button class="preset-btn" data-calories="2500" data-protein="180">
+                        <span class="preset-name">Bulk</span>
+                        <span class="preset-values">2500 kcal / 180g protein</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Integration Section -->
+            <div class="settings-section">
+                <h2>Integration</h2>
+                <div class="settings-card">
+                    <div class="integration-status">
+                        <div class="status-indicator connected"></div>
+                        <div class="status-info">
+                            <span class="status-label">Telegram Bot</span>
+                            <span class="status-value">Connected</span>
+                        </div>
+                    </div>
+                    <div class="integration-status">
+                        <div class="status-indicator connected"></div>
+                        <div class="status-info">
+                            <span class="status-label">Google Sheets</span>
+                            <span class="status-value">Syncing</span>
+                        </div>
+                    </div>
+                    <div class="integration-status">
+                        <div class="status-indicator connected"></div>
+                        <div class="status-info">
+                            <span class="status-label">Google Gemini AI</span>
+                            <span class="status-value">Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help Section -->
+            <div class="settings-section">
+                <h2>Help & Support</h2>
+                <div class="settings-card">
+                    <div class="setting-row clickable">
+                        <div class="setting-info">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                            </svg>
+                            <span>How to use Cal AI</span>
+                        </div>
+                        <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </div>
+                    <div class="setting-row clickable">
+                        <div class="setting-info">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <span>Contact Support</span>
+                        </div>
+                        <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Goal Edit Modal -->
+    <div class="modal-overlay" id="goalModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Edit Goal</h3>
+                <button class="modal-close" onclick="closeGoalModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <label class="modal-label" id="modalLabel">Calorie Goal</label>
+                <div class="modal-input-wrapper">
+                    <input type="number" class="modal-input" id="goalInput" value="2000">
+                    <span class="modal-unit" id="modalUnit">kcal</span>
+                </div>
+                <div class="modal-presets">
+                    <button class="preset-value" data-value="1500">1500</button>
+                    <button class="preset-value active" data-value="2000">2000</button>
+                    <button class="preset-value" data-value="2500">2500</button>
+                    <button class="preset-value" data-value="3000">3000</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeGoalModal()">Cancel</button>
+                <button class="btn-primary" onclick="saveGoal()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Meal Edit Modal -->
+    <div class="modal-overlay" id="mealModal">
+        <div class="modal meal-modal">
+            <div class="modal-header">
+                <h3>Edit Meal</h3>
+                <button class="modal-close" onclick="closeMealModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="meal-edit-preview">
+                    <img id="mealEditImage" src="" alt="Meal">
+                    <div class="meal-edit-info">
+                        <h4 id="mealEditTitle">Chicken Breast with Rice</h4>
+                        <p id="mealEditTime">2:30 PM</p>
+                    </div>
+                </div>
+                <div class="meal-edit-fields">
+                    <div class="edit-field">
+                        <label>Calories</label>
+                        <div class="edit-input-wrapper">
+                            <input type="number" class="edit-input" id="editCalories" value="0">
+                            <span class="edit-unit">kcal</span>
+                        </div>
+                    </div>
+                    <div class="edit-field">
+                        <label>Protein</label>
+                        <div class="edit-input-wrapper">
+                            <input type="number" class="edit-input" id="editProtein" value="0">
+                            <span class="edit-unit">g</span>
+                        </div>
+                    </div>
+                    <div class="edit-field">
+                        <label>Carbs</label>
+                        <div class="edit-input-wrapper">
+                            <input type="number" class="edit-input" id="editCarbs" value="0">
+                            <span class="edit-unit">g</span>
+                        </div>
+                    </div>
+                    <div class="edit-field">
+                        <label>Fats</label>
+                        <div class="edit-input-wrapper">
+                            <input type="number" class="edit-input" id="editFats" value="0">
+                            <span class="edit-unit">g</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-danger" onclick="deleteMeal()">Delete</button>
+                <button class="btn-primary" onclick="saveMeal()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-message"></span>
+    </div>
+
+    <script src="chart.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
